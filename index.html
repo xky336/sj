@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>北京时间 - 实时显示</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            text-align: center;
+            background-color: rgba(30, 64, 175, 0.3);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #60a5fa;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .date {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #93c5fd;
+        }
+        
+        .time {
+            font-size: 4rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #f8fafc;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            margin: 20px 0;
+        }
+        
+        .time span {
+            display: inline-block;
+            min-width: 60px;
+        }
+        
+        .separator {
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .info {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .info-box {
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 15px 25px;
+            border-radius: 10px;
+        }
+        
+        .info-box p:first-child {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin-bottom: 5px;
+        }
+        
+        .info-box p:last-child {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #f8fafc;
+        }
+        
+        footer {
+            margin-top: 40px;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .time {
+                font-size: 3rem;
+            }
+            
+            .info {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fa fa-clock-o"></i> 北京时间</h1>
+        
+        <div class="date" id="dateDisplay">2024-05-20 星期一</div>
+        
+        <div class="time" id="timeDisplay">
+            <span id="hours">00</span>
+            <span class="separator">:</span>
+            <span id="minutes">00</span>
+            <span class="separator">:</span>
+            <span id="seconds">00</span>
+        </div>
+        
+        <div class="info">
+            <div class="info-box">
+                <p>时区</p>
+                <p>GMT+8</p>
+            </div>
+            <div class="info-box">
+                <p>标准时间</p>
+                <p>CST</p>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2025 北京时间显示 | <i class="fa fa-refresh fa-spin"></i> 实时更新中...</p>
+    </footer>
+
+    <script>
+        // 星期几的中文表示
+        const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+        
+        // 获取DOM元素
+        const dateDisplay = document.getElementById('dateDisplay');
+        const hoursDisplay = document.getElementById('hours');
+        const minutesDisplay = document.getElementById('minutes');
+        const secondsDisplay = document.getElementById('seconds');
+        
+        // 更新时间显示
+        function updateTime() {
+            // 创建北京时间对象
+            const now = new Date();
+            
+            // 获取年、月、日、星期
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const weekday = weekdays[now.getDay()];
+            
+            // 更新日期显示
+            dateDisplay.textContent = `${year}-${month}-${day} ${weekday}`;
+            
+            // 获取时、分、秒
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            
+            // 更新时间显示
+            hoursDisplay.textContent = hours;
+            minutesDisplay.textContent = minutes;
+            secondsDisplay.textContent = seconds;
+        }
+        
+        // 初始化显示
+        updateTime();
+        
+        // 每秒更新一次
+        setInterval(updateTime, 1000);
+    </script>
+</body>
+</html>
